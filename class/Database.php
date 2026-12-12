@@ -95,6 +95,51 @@ class Database
         return $hasil;
     }
 
+    
+    // MENCARI USER BERDASARKAN EMAIL
+    public function findUserByEmail($email)
+    {
+        $stmt = $this->conn->prepare(
+            "SELECT id, nama, email, password_hash, role
+             FROM users WHERE email = ? LIMIT 1"
+        );
+
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+
+        $result = $stmt->get_result();
+        $data = $result->fetch_assoc() ?: null;
+
+        $stmt->close();
+
+        return $data;
+    }
+
+    // MENDAFTARKAN USER BARU
+    public function registerUser($nama, $email, $passwordHash)
+    {
+        $role = "user";
+
+        $stmt = $this->conn->prepare(
+            "INSERT INTO users (nama, email, password_hash, role)
+             VALUES (?, ?, ?, ?)"
+        );
+
+        $stmt->bind_param(
+            "ssss",
+            $nama,
+            $email,
+            $passwordHash,
+            $role
+        );
+
+        $hasil = $stmt->execute();
+        $stmt->close();
+
+        return $hasil;
+    }
+
+    
     // MENUTUP KONEKSI DATABASE
     public function close()
     {
