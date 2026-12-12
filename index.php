@@ -1,10 +1,11 @@
 
 <?php
 
+session_start();
+
 require_once __DIR__ . "/class/Database.php";
 require_once __DIR__ . "/class/Form.php";
-
-session_start();
+require_once __DIR__ . "/class/Auth.php";
 
 $path = $_SERVER["PATH_INFO"] ?? "/artikel/index";
 
@@ -15,14 +16,38 @@ $segments = array_values(
 $module = $segments[0] ?? "artikel";
 $page = $segments[1] ?? "index";
 
+
 $routes = [
     "artikel/index" => __DIR__ . "/module/artikel/index.php",
     "artikel/tambah" => __DIR__ . "/module/artikel/tambah.php",
     "artikel/ubah" => __DIR__ . "/module/artikel/ubah.php",
-    "artikel/hapus" => __DIR__ . "/module/artikel/hapus.php"
+    "artikel/hapus" => __DIR__ . "/module/artikel/hapus.php",
+
+    "auth/register" => __DIR__ . "/module/auth/register.php",
+    "auth/login" => __DIR__ . "/module/auth/login.php",
+    "auth/logout" => __DIR__ . "/module/auth/logout.php",
+
+    "dashboard/index" => __DIR__ . "/module/dashboard/index.php",
+    "admin/kelola" => __DIR__ . "/module/admin/kelola.php",
+    "profile/index" => __DIR__ . "/module/profile/index.php",
 ];
 
+
 $routeKey = $module . "/" . $page;
+
+$protectedRoutes = [
+    "dashboard/index",
+    "artikel/tambah",
+    "artikel/ubah",
+    "artikel/hapus",
+    "profile/index"
+];
+
+if ($routeKey === "admin/kelola") {
+    Auth::requireRole("admin");
+} elseif (in_array($routeKey, $protectedRoutes, true)) {
+    Auth::requireLogin();
+}
 
 include __DIR__ . "/template/header.php";
 
