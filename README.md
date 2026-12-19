@@ -579,3 +579,91 @@ Berdasarkan Praktikum 11 yang telah dikerjakan, dapat disimpulkan bahwa autentik
 Penggunaan password hashing membantu menjaga keamanan password pengguna, sedangkan session digunakan untuk mempertahankan status login. Selain itu, penerapan role user dan admin memungkinkan aplikasi membatasi akses halaman sesuai hak akses masing-masing pengguna.
 
 Penambahan halaman profil, dashboard, serta pengujian route 403 dan 404 membuat aplikasi menjadi lebih lengkap dan terstruktur.
+
+# Praktikum 12 – REST API PHP
+
+## Deskripsi
+Praktikum 12 membahas implementasi REST API menggunakan PHP untuk mengelola data artikel. API dibuat dengan memanfaatkan metode HTTP dan JavaScript Fetch API untuk melakukan komunikasi antara halaman web dan server.
+
+## Tujuan Praktikum
+1. Memahami konsep REST API menggunakan PHP.
+2. Mengimplementasikan HTTP method GET, POST, PUT, dan DELETE.
+3. Menggunakan Fetch API untuk mengambil dan mengirim data ke server.
+4. Menerapkan validasi data pada API.
+5. Menerapkan autentikasi untuk membatasi akses pengelolaan data artikel.
+6. Menguji respons API menggunakan browser dan Developer Tools.
+
+## Fitur yang Diimplementasikan
+
+- **GET** – Mengambil dan menampilkan daftar artikel.
+- **POST** – Menambahkan artikel baru.
+- **PUT** – Memperbarui data artikel.
+- **DELETE** – Menghapus artikel.
+- **Validasi** – Memeriksa kelengkapan data judul dan isi artikel.
+- **Autentikasi** – Membatasi operasi pengelolaan artikel agar hanya dapat dilakukan setelah login.
+- **Fetch API** – Menghubungkan halaman web dengan REST API tanpa memuat ulang halaman.
+
+## Struktur File
+
+```text
+lab10_php_oop/
+├── api/
+│   └── artikel.php
+├── assets/
+│   └── js/
+│       └── artikel-api.js
+├── class/
+│   ├── Auth.php
+│   └── Database.php
+├── module/
+│   └── artikel/
+│       └── api-demo.php
+├── template/
+├── index.php
+└── README.md
+```
+
+## Pengujian API
+
+Pengujian dilakukan melalui browser dan Developer Tools (Console).
+
+| No. | Pengujian | Hasil |
+|---|---|---|
+| 1 | GET – Menampilkan data artikel | Berhasil |
+| 2 | POST – Menambahkan artikel | Berhasil |
+| 3 | Validasi – Mengirim data kosong | Berhasil, HTTP 400 |
+| 4 | Autentikasi – Menguji akses tanpa login | Berhasil, HTTP 401 |
+| 5 | PUT – Memperbarui artikel | Berhasil |
+| 6 | DELETE – Menghapus artikel | Berhasil |
+| 7 | Verifikasi DELETE – Memeriksa data setelah dihapus | Berhasil |
+
+
+## Dokumentasi Screenshot
+
+### 1. Pengujian GET
+![GET API](screenshots/12-get-api.png)
+
+### 2. Pengujian POST
+![POST API](screenshots/12-post-api.png)
+
+### 3. Pengujian Validasi
+![Validasi API](screenshots/12-validasi-api.png)
+
+### 4. Pengujian Autentikasi
+![Autentikasi API](screenshots/12-auth-api.png)
+
+### 5. Pengujian PUT
+![PUT API](screenshots/12-put-api.png)
+
+### 6. Pengujian DELETE
+![DELETE API](screenshots/12-delete-api.png)
+
+### 7. Verifikasi DELETE
+![Verifikasi DELETE](screenshots/12-verifikasi-delete.png)
+
+
+## Kesimpulan
+
+Pada Praktikum 12, REST API berhasil diimplementasikan menggunakan PHP dengan metode GET, POST, PUT, dan DELETE. Pengujian menunjukkan bahwa API dapat mengambil, menambahkan, memperbarui, dan menghapus data artikel. Selain itu, validasi input dan autentikasi juga berhasil diterapkan untuk menjaga proses pengelolaan data.
+
+Praktikum ini memberikan pemahaman mengenai penggunaan REST API dan Fetch API dalam pengembangan aplikasi web berbasis PHP.
