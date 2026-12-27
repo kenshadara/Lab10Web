@@ -667,3 +667,364 @@ Pengujian dilakukan melalui browser dan Developer Tools (Console).
 Pada Praktikum 12, REST API berhasil diimplementasikan menggunakan PHP dengan metode GET, POST, PUT, dan DELETE. Pengujian menunjukkan bahwa API dapat mengambil, menambahkan, memperbarui, dan menghapus data artikel. Selain itu, validasi input dan autentikasi juga berhasil diterapkan untuk menjaga proses pengelolaan data.
 
 Praktikum ini memberikan pemahaman mengenai penggunaan REST API dan Fetch API dalam pengembangan aplikasi web berbasis PHP.
+
+# PRAKTIKUM 13 – TESTING, DEBUGGING, EVALUASI PERFORMA DAN USABILITY
+
+## 1. Identitas Praktikum
+
+| Keterangan | Detail |
+|---|---|
+| Mata Kuliah | Pemrograman Web |
+| Praktikum | 13 |
+| Topik | Testing, Debugging, Evaluasi Performa dan Usability |
+| Nama Proyek | Lab10 PHP OOP |
+| Bahasa Pemrograman | PHP, JavaScript |
+| Database | MySQL |
+| Tools | Visual Studio Code, XAMPP, Chrome DevTools |
+
+## 2. Deskripsi Praktikum
+
+Praktikum 13 membahas pengujian kualitas aplikasi web melalui functional testing, debugging, performance testing, dan usability testing.
+
+Pada praktikum ini dilakukan pengujian terhadap aplikasi Lab10 PHP OOP untuk memastikan setiap fitur berjalan dengan baik, menemukan dan memperbaiki kesalahan, mengukur performa halaman, serta mengevaluasi kemudahan penggunaan aplikasi melalui pengujian kepada responden.
+
+Pengujian juga mencakup fitur pencarian artikel, pagination, dan pengambilan data menggunakan AJAX atau Fetch API.
+
+## 3. Tujuan Praktikum
+
+1. Menguji fungsi utama aplikasi web.
+2. Mengidentifikasi dan memperbaiki kesalahan pada aplikasi.
+3. Melakukan regression testing setelah perbaikan.
+4. Mengukur performa halaman menggunakan Developer Tools dan Lighthouse.
+5. Mengevaluasi usability aplikasi melalui responden.
+6. Mendokumentasikan hasil pengujian dan memberikan rekomendasi perbaikan.
+
+## 4. Lingkungan Pengujian
+
+| Komponen | Keterangan |
+|---|---|
+| Sistem Operasi | Windows |
+| Code Editor | Visual Studio Code |
+| Web Server | Apache (XAMPP) |
+| Database Server | MySQL |
+| Bahasa Pemrograman | PHP dan JavaScript |
+| Browser | Microsoft Edge / Chromium |
+| Developer Tools | Chrome DevTools |
+| Lokasi Pengujian | Localhost |
+
+## 5. Deskripsi Aplikasi dan Fitur yang Diuji
+
+Aplikasi yang diuji merupakan aplikasi manajemen artikel berbasis PHP OOP.
+
+Fitur yang diuji meliputi:
+
+- Login dan logout pengguna.
+- Pembatasan akses halaman tanpa login.
+- Validasi formulir.
+- Tambah, edit, dan hapus artikel.
+- Menampilkan daftar artikel.
+- Pencarian artikel menggunakan AJAX.
+- Pagination daftar artikel.
+- Pengambilan data melalui API berbentuk JSON.
+- Penanganan kesalahan ketika request gagal.
+
+## 6. Pengujian Fungsional (Functional Testing)
+
+Pengujian fungsional dilakukan untuk memastikan setiap fitur aplikasi menghasilkan keluaran sesuai dengan yang diharapkan.
+
+### 6.1 Daftar Test Case
+
+| ID | Fitur yang Diuji | Hasil Pengujian | Status |
+|---|---|---|---|
+| TC-01 | Login valid | Pengguna berhasil masuk ke aplikasi. | PASS |
+| TC-02 | Login tidak valid | Login ditolak ketika password salah. | PASS |
+| TC-03 | Akses tanpa login | Halaman terlindungi tidak dapat diakses tanpa sesi login. | PASS |
+| TC-04 | Logout | Sesi berakhir dan akses halaman terlindungi ditolak. | PASS |
+| TC-05 | Validasi form kosong | Sistem menampilkan validasi ketika data wajib kosong. | PASS |
+| TC-06 | Tambah artikel | Artikel berhasil disimpan dan ditampilkan. | PASS |
+| TC-07 | Edit artikel | Perubahan artikel berhasil disimpan. | PASS |
+| TC-08 | Hapus artikel | Artikel berhasil dihapus dari daftar. | PASS |
+| TC-09 | API berhasil | Endpoint mengembalikan respons JSON. | PASS |
+| TC-10 | API gagal | Kegagalan request ditangani dengan pesan kesalahan. | PASS |
+
+### 6.2 Pengujian Tambahan AJAX dan Pagination
+
+Pengujian tambahan dilakukan untuk memastikan fitur pencarian dan pagination berjalan dengan baik.
+
+| No | Pengujian | Hasil |
+|---|---|---|
+| 1 | Pencarian kata kunci javascript | Data ditemukan. |
+| 2 | Pencarian kata kunci html | Data ditemukan. |
+| 3 | Pencarian kata kunci css | Data ditemukan. |
+| 4 | Menghapus kata kunci pencarian | Seluruh data ditampilkan kembali. |
+| 5 | Pencarian data tidak ditemukan | Sistem menampilkan informasi data tidak ditemukan. |
+| 6 | Pencarian karakter khusus | Sistem tidak mengalami error. |
+| 7 | Pagination halaman pertama | Data halaman pertama ditampilkan. |
+| 8 | Pagination halaman kedua | Data halaman kedua ditampilkan. |
+| 9 | Navigasi tombol Previous | Kembali ke halaman sebelumnya. |
+| 10 | Request ketika offline | Sistem menampilkan pesan kegagalan pengambilan data. |
+| 11 | Request setelah koneksi dipulihkan | Pencarian berjalan kembali. |
+| 12 | Parameter page=999 | API mengembalikan halaman terakhir yang tersedia. |
+
+## 7. Debugging dan Perbaikan
+
+### 7.1 Temuan Masalah
+
+Saat proses pengujian ditemukan masalah pada halaman daftar artikel, yaitu data artikel ditampilkan lebih dari satu kali.
+
+### 7.2 Analisis Penyebab
+
+Masalah terjadi karena daftar artikel dirender melalui PHP sekaligus melalui JavaScript AJAX sehingga terjadi tampilan data ganda.
+
+### 7.3 Perbaikan
+
+Perbaikan dilakukan pada file:
+
+`module/artikel/index.php`
+
+Struktur halaman diperbaiki agar daftar artikel ditampilkan melalui AJAX saja dan tidak dirender kembali secara bersamaan oleh PHP.
+
+### 7.4 Hasil Setelah Perbaikan
+
+Setelah perbaikan, daftar artikel dapat ditampilkan dengan normal tanpa duplikasi. Pengujian pencarian juga dilakukan kembali untuk memastikan fungsi tetap berjalan.
+
+**Catatan dokumentasi:** Screenshot kondisi sebelum perbaikan tidak tersedia. Kondisi masalah dijelaskan berdasarkan proses debugging yang telah dilakukan, bukan menggunakan screenshot pengganti.
+
+### 7.5 Regression Testing
+
+Regression testing dilakukan dengan menguji ulang fitur setelah perbaikan.
+
+Hasil pengujian:
+- Daftar artikel tampil normal.
+- Pencarian artikel berhasil.
+- Data dapat ditampilkan kembali setelah koneksi dipulihkan.
+- Tidak ditemukan kembali masalah tampilan artikel ganda pada pengujian ulang.
+
+## 8. Pengujian Keamanan Dasar
+
+Pengujian keamanan dilakukan menggunakan input yang mengandung tag script.
+
+Contoh input:
+
+`<script>alert('XSS Test')</script>`
+
+Hasil pengujian menunjukkan bahwa input tersebut ditampilkan sebagai teks dan tidak menjalankan JavaScript pada halaman yang diuji.
+
+Pengujian ini menunjukkan bahwa payload tersebut tidak dieksekusi pada tampilan yang diuji. Pengujian ini belum membuktikan seluruh aplikasi bebas dari kerentanan XSS.
+
+## 9. Evaluasi Performa
+
+Evaluasi performa dilakukan menggunakan tab Network pada Developer Tools dan Lighthouse.
+
+### 9.1 Pengukuran Network
+
+| Indikator | Halaman Login | Halaman Artikel |
+|---|---:|---:|
+| Jumlah Request | 2 | 4 |
+| Transferred | 1,6 kB | 5,5 kB |
+| Resources | 32,1 kB | 40,3 kB |
+| Finish | 288 ms | 70 ms |
+| DOMContentLoaded | 250 ms | 51 ms |
+
+### 9.2 Hasil Lighthouse
+
+Pengujian Lighthouse dilakukan pada dua halaman, yaitu halaman login dan halaman daftar artikel.
+
+Hasil audit yang tercatat menunjukkan skor 100/100 pada kedua halaman.
+
+### 9.3 Analisis Performa
+
+Berdasarkan hasil pengukuran, halaman daftar artikel memiliki waktu penyelesaian request lebih singkat dibandingkan halaman login pada kondisi pengujian tersebut.
+
+Penggunaan pagination membantu membatasi jumlah data yang ditampilkan dalam satu halaman sehingga pengambilan data menjadi lebih terstruktur.
+
+**Catatan:** Data pengukuran sebelum optimasi tidak terdokumentasi. Oleh karena itu, perbandingan angka sebelum dan sesudah optimasi belum dapat dihitung secara kuantitatif. Hasil yang tersedia merupakan hasil pengukuran yang tercatat setelah pengembangan aplikasi.
+
+### 9.4 Rekomendasi Optimasi
+
+1. Mengoptimalkan ukuran gambar dan aset statis.
+2. Mengurangi request yang tidak diperlukan.
+3. Mengoptimalkan query database.
+4. Menggunakan pagination untuk pengambilan data dalam jumlah besar.
+5. Memanfaatkan caching untuk aset statis jika sesuai.
+
+## 10. Evaluasi Usability
+
+Pengujian usability dilakukan kepada tiga responden untuk mengetahui kemudahan penggunaan aplikasi.
+
+### 10.1 Skenario Pengujian
+
+| Kode | Skenario | Kriteria Keberhasilan |
+|---|---|---|
+| U-01 | Login ke aplikasi | Responden berhasil login. |
+| U-02 | Melihat dan mencari artikel | Responden menemukan halaman daftar artikel. |
+| U-03 | Menambahkan artikel | Responden berhasil menambahkan artikel. |
+| U-04 | Mengedit artikel | Responden berhasil mengubah artikel. |
+| U-05 | Logout | Responden berhasil keluar dari aplikasi. |
+
+### 10.2 Hasil Pengujian Responden
+
+| Responden | Total Nilai | Rata-rata |
+|---|---:|---:|
+| R1 | 20/25 | 4,00 |
+| R2 | 22/25 | 4,40 |
+| R3 | 18/25 | 3,60 |
+| **Keseluruhan** | **60/75** | **4,00** |
+
+Seluruh responden berhasil menyelesaikan lima skenario pengujian, sehingga total terdapat 15 tugas yang berhasil diselesaikan dari 15 tugas yang diuji.
+
+### 10.3 Hasil Kuesioner
+
+Kuesioner menggunakan skala Likert 1–5 dengan lima pernyataan.
+
+| Nilai | Keterangan |
+|---|---|
+| 5 | Sangat Setuju |
+| 4 | Setuju |
+| 3 | Netral |
+| 2 | Tidak Setuju |
+| 1 | Sangat Tidak Setuju |
+
+Hasil rekapitulasi:
+- Total skor: 60
+- Skor maksimal: 75
+- Rata-rata keseluruhan: 4,00 dari 5,00
+- Persentase skor maksimal: 80%
+
+Hasil tersebut menunjukkan bahwa responden memberikan penilaian positif terhadap kemudahan penggunaan aplikasi. Evaluasi ini merupakan pengujian awal dengan tiga responden dan tidak mewakili seluruh populasi pengguna.
+
+## 11. Analisis dan Rekomendasi
+
+| No. | Temuan | Dampak | Prioritas | Rekomendasi |
+|---|---|---|---|---|
+| 1 | Daftar artikel sempat tampil ganda. | Mengganggu tampilan dan pembacaan data. | Tinggi | Menggunakan satu mekanisme rendering daftar artikel. |
+| 2 | Bukti performa sebelum optimasi tidak terdokumentasi. | Perbandingan peningkatan performa tidak dapat dihitung. | Sedang | Melakukan pengukuran baseline sebelum optimasi pada pengujian berikutnya. |
+| 3 | Pengujian usability masih menggunakan tiga responden. | Hasil belum mewakili seluruh pengguna. | Rendah | Menambah jumlah responden pada evaluasi selanjutnya. |
+
+## 12. Pertanyaan Refleksi
+
+### 1. Apa perbedaan pengujian fungsional dan nonfungsional? Berikan contoh dari aplikasi Anda.
+
+Pengujian fungsional bertujuan memastikan fitur aplikasi berjalan sesuai kebutuhan, contohnya login, logout, tambah artikel, edit artikel, dan hapus artikel.
+
+Pengujian nonfungsional bertujuan mengevaluasi kualitas aplikasi, seperti performa, keamanan, dan kemudahan penggunaan. Contohnya pengukuran waktu pemuatan halaman dan pengujian usability kepada responden.
+
+### 2. Mengapa test case perlu memiliki hasil yang diharapkan dan hasil aktual?
+
+Karena hasil yang diharapkan menjadi acuan untuk membandingkan hasil sebenarnya. Dengan demikian, penguji dapat mengetahui apakah suatu fitur berjalan sesuai kebutuhan atau masih memiliki kesalahan.
+
+### 3. Bagaimana Anda membedakan masalah pada frontend, backend, database, dan API?
+
+Masalah frontend dapat diperiksa melalui tampilan halaman dan Console browser. Masalah backend dapat diperiksa melalui kode PHP dan log server. Masalah database dapat diperiksa melalui koneksi, query, dan data pada MySQL. Sementara masalah API dapat diperiksa melalui Network dengan melihat URL, status request, dan respons JSON.
+
+### 4. Mengapa error detail tidak sebaiknya ditampilkan kepada pengguna pada lingkungan produksi?
+
+Karena informasi error yang terlalu detail dapat memperlihatkan struktur aplikasi, lokasi file, query database, atau informasi internal lainnya. Hal tersebut dapat dimanfaatkan oleh pihak yang tidak bertanggung jawab. Sebaiknya pengguna hanya menerima pesan kesalahan yang mudah dipahami, sedangkan detail error disimpan dalam log.
+
+### 5. Apa indikator performa yang paling relevan untuk halaman yang Anda uji? Jelaskan alasannya.
+
+Indikator yang relevan adalah jumlah request, ukuran transfer data, waktu penyelesaian request, dan waktu DOMContentLoaded. Indikator tersebut membantu mengetahui seberapa banyak sumber daya yang dimuat dan seberapa cepat halaman mulai dapat digunakan.
+
+### 6. Temuan usability apa yang paling menghambat responden dan bagaimana Anda akan memperbaikinya?
+
+Berdasarkan pengujian, seluruh responden berhasil menyelesaikan lima skenario tugas. Belum terdapat hambatan besar yang tercatat. Namun, evaluasi berikutnya dapat menggali komentar responden lebih mendalam untuk mengetahui bagian navigasi atau formulir yang masih dapat disederhanakan.
+
+### 7. Mengapa pengujian ulang diperlukan setelah perbaikan kode?
+
+Pengujian ulang diperlukan untuk memastikan masalah sebelumnya benar-benar sudah diperbaiki dan perubahan kode tidak menyebabkan kesalahan baru pada fitur lain. Proses ini disebut regression testing.
+
+## 13. Kesimpulan
+
+Berdasarkan seluruh rangkaian pengujian Praktikum 13, aplikasi Lab10 PHP OOP telah melalui pengujian fungsional, debugging, pengujian keamanan dasar, evaluasi performa, dan usability testing.
+
+Sepuluh test case fungsional berhasil dijalankan. Masalah tampilan artikel ganda berhasil diperbaiki dan dilakukan pengujian ulang. Pengujian tambahan pada fitur pencarian AJAX dan pagination juga menunjukkan hasil yang sesuai dengan skenario yang dilakukan.
+
+Pada evaluasi usability, tiga responden berhasil menyelesaikan seluruh 15 tugas dengan rata-rata penilaian kuesioner sebesar 4,00 dari 5,00 atau 80% dari skor maksimal.
+
+Hasil ini menunjukkan bahwa aplikasi telah berjalan dengan baik pada skenario pengujian yang dilakukan. Meskipun demikian, pengujian lanjutan tetap diperlukan, khususnya untuk memperoleh data performa sebelum dan sesudah optimasi serta memperluas evaluasi usability.
+
+## 14. Dokumentasi Screenshot
+
+### 1. Pengujian Login Berhasil
+![Login Berhasil](screenshots/13-01-login-berhasil.png)
+
+### 2. Pengujian Login Gagal
+![Login Gagal](screenshots/13-02-login-gagal.png)
+
+### 3. Pengujian Akses Tanpa Login
+![Akses Tanpa Login](screenshots/13-03-akses-tanpa-login.png)
+
+### 4. Pengujian Logout
+![Logout](screenshots/13-04-logout.png)
+
+### 5. Pengujian Validasi Form Kosong
+![Validasi Form Kosong](screenshots/13-05-validasi-form-kosong.png)
+
+### 6. Pengujian Tambah Artikel
+![Tambah Artikel](screenshots/13-06-tambah-artikel.png)
+
+### 7. Pengujian Edit Artikel
+![Edit Artikel](screenshots/13-07-edit-artikel.png)
+
+### 8. Pengujian Hapus Artikel
+![Hapus Artikel](screenshots/13-08-hapus-artikel.png)
+
+### 9. Pengujian API Berhasil dengan JSON
+![API Berhasil JSON](screenshots/13-09-api-berhasil-json.png)
+
+### 10. Pengujian API Gagal
+![API Gagal](screenshots/13-10-api-gagal.png)
+
+### 11. Daftar Artikel Halaman Pertama
+![Daftar Artikel Halaman 1](screenshots/13-11-daftar-artikel-halaman-1.png)
+
+### 12. Daftar Artikel Halaman Kedua
+![Daftar Artikel Halaman 2](screenshots/13-12-daftar-artikel-halaman-2.png)
+
+### 13. Pengujian Pencarian Berhasil
+![Pencarian Berhasil](screenshots/13-13-pencarian-berhasil.png)
+
+### 14. Pengujian Pencarian Tidak Ditemukan
+![Pencarian Tidak Ditemukan](screenshots/13-14-pencarian-tidak-ditemukan.png)
+
+### 15. Pengujian Network Fetch Request
+![Network Fetch Request](screenshots/13-15-network-fetch-request.png)
+
+### 16. Pengujian Network Offline Error
+![Network Offline Error](screenshots/13-16-network-offline-error.png)
+
+### 17. Pengujian API Pagination Page 999
+![API Pagination Page 999](screenshots/13-17-api-pagination-page-999.png)
+
+### 18. Pengujian Keamanan XSS
+![Pengujian Keamanan XSS](screenshots/13-18-uji-keamanan-xss.png)
+
+### 19. Dokumentasi Debugging Setelah Perbaikan
+![Debugging Sesudah Perbaikan](screenshots/13-19-debugging-sesudah-perbaikan.png)
+
+### 20. Pengujian Regression Test
+![Regression Test](screenshots/13-20-regression-test.png)
+
+### 21. Pengujian Performa Login melalui Network
+![Performa Login Network](screenshots/13-21-performa-login-network.png)
+
+### 22. Pengujian Performa Artikel melalui Network
+![Performa Artikel Network](screenshots/13-22-performa-artikel-network.png)
+
+### 23. Hasil Lighthouse Halaman Login
+![Lighthouse Login](screenshots/13-23-lighthouse-login.png)
+
+### 24. Hasil Lighthouse Halaman Artikel
+![Lighthouse Artikel](screenshots/13-24-lighthouse-artikel.png)
+
+### 25. Pengujian Usability Responden 1
+![Usability Responden 1](screenshots/13-25-usability-responden-1.png)
+
+### 26. Pengujian Usability Responden 2
+![Usability Responden 2](screenshots/13-26-usability-responden-2.png)
+
+### 27. Pengujian Usability Responden 3
+![Usability Responden 3](screenshots/13-27-usability-responden-3.png)
+
+### 28. Hasil Kuesioner Usability
+![Hasil Kuesioner Usability](screenshots/13-28-hasil-kuesioner-usability.png)
